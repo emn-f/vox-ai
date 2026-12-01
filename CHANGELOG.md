@@ -7,6 +7,16 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 > _Arquivo gerado automaticamente via `git-cliff`._
 
 
+## v5.9.2 - 01/12/2026
+
+
+### 📚 Documentação
+
+* Atualiza regras de streamlit, paginas publicas e i18n ([3f045f4](https://github.com/emn-f/vox-ai/commit/3f045f466810b9a45dddfe0ea66afefeba03bf5d))
+
+* Adiciona .env.example, setup rápido, diagrama e badge de CI no README ([67bde9a](https://github.com/emn-f/vox-ai/commit/67bde9a41d5fceab6135ba5a1f5e05cee7f39ef9))
+
+
 ## v5.9.1 - 27/11/2026
 
 
