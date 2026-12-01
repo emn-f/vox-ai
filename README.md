@@ -41,6 +41,8 @@ O **Vox AI** é um chatbot de apoio e informação a comunidade LGBTQIA+. Nossa 
 
 ## 📋 Sumário
 * [📊 Métricas e Status](#-métricas-e-status)
+* [🚀 Como Rodar Localmente](#-como-rodar-localmente)
+* [🏗️ Arquitetura](#️-arquitetura)
 * [✨ Funcionalidades](#-funcionalidades)
 * [💻 Tecnologias Utilizadas](#-tecnologias-utilizadas)
 * [🤖 Automação e CI/CD](#-automação-e-cicd)
@@ -54,7 +56,7 @@ O **Vox AI** é um chatbot de apoio e informação a comunidade LGBTQIA+. Nossa 
 ## 📊 Métricas e Status
 
 ### Qualidade e Automação
-![Tests](https://img.shields.io/badge/Tests-Pytest%20%7C%20Unit%20%26%20Integration-34D058?style=flat-square&logo=pytest)
+![Pytest CI](https://img.shields.io/github/actions/workflow/status/emn-f/vox-ai/production_pipeline.yml?branch=main&label=Pytest%20CI&logo=pytest&style=flat-square)
 ![Security Review](https://img.shields.io/github/actions/workflow/status/emn-f/vox-ai/security_review.yml?branch=develop&style=flat-square&logo=githubcheck&label=Code%20Review)
 ![HF Mirror](https://img.shields.io/github/actions/workflow/status/emn-f/vox-ai/deploy_hugging_face.yml?branch=main&style=flat-square&logo=huggingface&label=HF%20Mirror)
 ![DB Sync](https://img.shields.io/github/actions/workflow/status/emn-f/vox-ai/deploy_db.yml?branch=main&style=flat-square&logo=supabase&label=DB%20Last%20Sync)
@@ -68,6 +70,29 @@ O **Vox AI** é um chatbot de apoio e informação a comunidade LGBTQIA+. Nossa 
 ### Estrutura e Manutenibilidade
 ![Repo Size](https://img.shields.io/github/repo-size/emn-f/vox-ai?style=flat-square&logo=github&label=Repo%20Size)
 ![Files](https://img.shields.io/github/directory-file-count/emn-f/vox-ai?style=flat-square&label=Files)
+
+## 🚀 Como Rodar Localmente
+
+Pré-requisitos: Python `3.13` e [`uv`](https://docs.astral.sh/uv/getting-started/installation/).
+
+```bash
+git clone https://github.com/emn-f/vox-ai.git && cd vox-ai
+uv sync
+cp .env.example .env # ou cp .streamlit/secrets.toml.example .streamlit/secrets.toml
+```
+
+Preencha `GEMINI_API_KEY` no arquivo escolhido (`SUPABASE_URL` e `SUPABASE_KEY` são opcionais para teste local — sem elas, o app sobe normalmente usando apenas a IA, sem RAG/logs).
+
+- **App Web (Streamlit):** `uv run streamlit run vox_ai.py`
+- **API REST (FastAPI):** `uv run uvicorn src.api.main:app --reload`
+- **Testes automatizados:** `uv run pytest`
+
+## 🏗️ Arquitetura
+
+![Arquitetura atual do Vox AI](docs/architeture/imgs/arquitetura_atual.png)
+
+* Documentação técnica completa: [`docs/architeture/ARCHITECTURE.md`](docs/architeture/ARCHITECTURE.md)
+* Diagrama da esteira de deploy e CI/CD: [`docs/architeture/imgs/pipeline_deploy.png`](docs/architeture/imgs/pipeline_deploy.png)
 
 ## ✨ Funcionalidades
 
